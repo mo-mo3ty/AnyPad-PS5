@@ -1,128 +1,86 @@
-# AnyPad PS5
+# AnyPad PS5 (`v3.0.2` — Game Rumble + USB-Only + Reconnect Combo)
 
-Esse é um programa pra jogar no PS5 com o controle do PS4 ou com um controle Bluetooth genérico.
-Ele tem um painel que abre no navegador do próprio PS5 ou no celular, onde dá pra testar o controle e
-deixar do seu jeito.
+A jailbroken PS5 resident payload for playing with **DualShock 4, Xbox, GameSir, 8BitDo, Nintendo Switch Pro, and generic USB / 2.4 GHz / Bluetooth controllers** — with a local web control panel accessible from the PS5 browser, PC, or phone.
 
-Funciona no meu PS5 Slim, firmware 13.60.
+> **Personally tested on GameSir T4 Cyclone Pro & PS5 FW `14.23` (`0x14230000`)** — should work on all compatible jailbroken firmwares (including `13.60` & `14.xx`).
+> **Fork of [`brunocdasilva79-dev/AnyPad-PS5`](https://github.com/brunocdasilva79-dev/AnyPad-PS5) (`v3.0.1`)** adding live in-game vibration/rumble, a zero-interference USB-Only DualSense-safe mode, and a Virtual Pad Reconnect hotkey.
 
-> ⚠️ **Overlay (controle ao vivo na tela).** Numa versão anterior ele já derrubou o meu PS5 com kernel
-> panic. A v3 foi testada no meu PS5 Slim (13.60) e não deu kernel panic. Mesmo assim, salve o jogo antes
-> de ligar o overlay, porque ele mexe com a interface do console.
+---
 
-## Baixar
+## What's New in `v3.0.2`
 
-A versão mais nova é a [v3](release/AnyPad-PS5-v3.elf), testada no meu PS5 Slim (13.60). Se quiser a
-1.0.3, que é a versão mais antiga e mais testada, pega a [1.0.3](release/AnyPad-PS5-1.0.3.elf).
+* **Live In-Game Rumble (Vibration):**
+  - Polls `scePadVirtualDeviceGetRemoteSetting` from `libScePad.sprx` every 16 ms and forwards motor intensities (`strong` / `weak`) to connected controllers.
+  - Works across **PS4 games** and **PS5 games** that emit standard dual-motor rumble (native PS5 titles that exclusively use DualSense audio-stream Haptics / Adaptive Triggers still play normally without rumble).
+  - Supports **DualShock 4** (USB & Bluetooth), **GameSir** (tested with **GameSir T4 Cyclone Pro** 2.4 GHz dongle in XInput mode `3537:1015`), **Xbox One / Series X|S / Elite / 360**, **8BitDo**, **Switch Pro / Joy-Con USB**, **Stadia**, and generic XInput/2.4 GHz pads.
+* **Virtual Pad Reconnect Combo (`LB + RB + L3 + R3` held for 1.5 s):**
+  - Cleanly removes and re-adds the virtual pad (`vpad_remove` + `vpad_add`) on the PS5.
+  - Lets you switch users, hand control back to a DualSense inside PS4 games, or recover after logging out a user **without unplugging your USB dongle**.
+* **Two Dedicated Builds:**
+  1. **[`AnyPad-PS5-3.0.2-USB-RUMBLE.elf`](release/AnyPad-PS5-3.0.2-USB-RUMBLE.elf)** *(Internal version: `3.0.2-usb-rumble` — Recommended for 2.4 GHz / Wired USB controllers + DualSense)*
+     - Does **not** open the PS5's internal Bluetooth chip (`/dev/ugen0.2`).
+     - Leaves native PS5 Bluetooth **100% untouched** so 1st, 2nd, 3rd, and 4th **DualSense** controllers connect, disconnect, and reconnect natively with zero `SCE_MBUS_EVENT_BT_REJECT_CONNECTION` errors or Bluetooth stalls.
+     - Full USB & 2.4 GHz wireless dongle support + live game rumble + reconnect combo.
+  2. **[`AnyPad-PS5-3.0.2-BT-USB-RUMBLE.elf`](release/AnyPad-PS5-3.0.2-BT-USB-RUMBLE.elf)** *(Internal version: `3.0.2-bt-rumble` — Bluetooth + USB + Game Rumble)*
+     - Keeps full **Bluetooth** support (automatically prefers an external USB Bluetooth HCI dongle if plugged in, leaving PS5 internal Bluetooth free for DualSense).
+     - Live game rumble for **both USB/2.4 GHz and Bluetooth** controllers (including DualShock 4 over Bluetooth) + reconnect combo.
 
-Também tem na página de [Releases](https://github.com/brunocdasilva79-dev/AnyPad-PS5/releases) e na
-pasta `release/`, junto com as antigas ([v2](release/AnyPad-PS5-v2.elf), [1.0.2](release/AnyPad-PS5-1.0.2.elf),
-[1.0.1](release/AnyPad-PS5-1.0.1.elf) e [1.0](release/AnyPad-PS5-1.0.elf)) e os
-[códigos SHA-256](release/SHA256.txt) pra conferir o arquivo.
+---
 
-## O que mudou na v3
+## Downloads & Checksums
 
-A v3 é a maior atualização até agora. O foco foi fazer muito mais controle funcionar e arrumar o overlay.
+Grab the latest builds from the **[Releases](https://github.com/mo-mo3ty/AnyPad-PS5/releases)** page or directly from [`release/`](release/):
 
-- **Mais controles:** Xbox por cabo e Bluetooth (original, 360, One, Elite e Series X|S), PS1 e PS2 por
-  adaptador, DualShock 3 e 4, Switch Pro, Joy-Con no grip, adaptador de GameCube, dongles 2.4 GHz e XInput,
-  Stadia, Luna, Steam Controller e controles HID genéricos.
-- **Bluetooth genérico:** correções no pareamento que repetia, no travamento de 30 segundos e no direcional
-  e nos gatilhos que ficavam presos.
-- **Dongle Bluetooth USB:** se você tiver um, o AnyPad usa ele e não disputa o rádio com o DualSense.
-- **Overlay:** correções para ele ligar e para não derrubar a interface do PS5.
-- **Painel:** mensagens mais claras quando o overlay dá erro, e os 29 idiomas atualizados.
+* [`release/AnyPad-PS5-3.0.2-USB-RUMBLE.elf`](release/AnyPad-PS5-3.0.2-USB-RUMBLE.elf)
+* [`release/AnyPad-PS5-3.0.2-BT-USB-RUMBLE.elf`](release/AnyPad-PS5-3.0.2-BT-USB-RUMBLE.elf)
+* [`release/SHA256-RUMBLE-MOD.txt`](release/SHA256-RUMBLE-MOD.txt)
 
-A lista completa, com tudo que mudou desde a 1.0, está no [CHANGELOG](CHANGELOG.md).
+---
 
-![O controle na tela, por cima do jogo](docs/fotos/overlay-1-no-jogo.jpg)
+## How to Use
 
-*Essa imagem é uma montagem em cima do [SuperTuxKart](https://supertuxkart.net), não é foto do PS5.*
+1. **Stop any older AnyPad instance first:** Open `http://<PS5-IP>:8095/` → **System → Stop AnyPad**.
+2. **Send the `.elf` payload** to your PS5 using your payload loader (`elfldr`, ShadowMount+, Payload Manager, etc.).
+3. **Open the Web Panel:** Visit `http://<PS5-IP>:8095/` from your phone, PC, or PS5 browser (you can switch the UI language under **System → Language**).
+4. **Connect your controller:**
+   - **2.4 GHz Dongle / Wired USB** (e.g. GameSir T4 Cyclone Pro in XInput mode, Xbox USB, DualShock 4 USB): Plug it in — it is detected automatically and bound as a virtual DualSense.
+   - **Bluetooth** (`BT-USB-RUMBLE` build): Go to **Connect → New controller**, put your controller in pairing mode (e.g., `SHARE + PS` on DualShock 4), and start the scan.
+   - *Tip for external Bluetooth dongles:* Plug in a standard USB Bluetooth HCI adapter (e.g., TP-Link UB400/UB500, CSR 4.0) **before** launching `AnyPad-PS5-3.0.2-BT-USB-RUMBLE.elf` — AnyPad automatically uses the external dongle and leaves the PS5's internal Bluetooth 100% free for DualSense controllers.
+5. **Switching Users / Reconnecting:**
+   - Under **Settings → Who uses new pads**, set **PS5 asks** if you play multiplayer or frequently switch users.
+   - Hold **`LB + RB + L3 + R3`** for **1.5 seconds** on your controller anytime you want to disconnect & re-add the virtual pad without unplugging the dongle.
+6. **Shutting down cleanly:** Always stop AnyPad (**System → Stop AnyPad**) before turning off or restarting your PS5 (prefer **Turn Off PS5** over Restart on jailbroken consoles).
 
-| Aba Overlay | Aba Controles |
-| --- | --- |
-| ![Aba Overlay](docs/fotos/ps5-5-overlay.jpg) | ![Aba Controles](docs/fotos/ps5-1-controles.jpg) |
+---
 
-Da v2 ficaram o desenho novo do controle e o overlay. As notas dela estão em [docs/LEIAME-v2.md](docs/LEIAME-v2.md).
+## Web Panel Features
 
-## Como usar
+* **Controllers:** Live button/stick visualizer, battery/connection status, virtual `PS` button, and **Test Mode** (test inputs without navigating the PS5 UI; hold `PS` for 2 s to exit).
+* **Precision:** Stick deadzone, center, outer range, sensitivity presets, and live raw vs. adjusted output curves, plus manual **Vibration Test** buttons.
+* **Settings:** User assignment mode, touchpad emulation, DS4 polling rate (4 ms / 250 Hz), Bluetooth tuning, and DualSense coexistence controls.
+* **System:** Language selector (29 languages), diagnostic log viewer (`/api/log`), and **Stop AnyPad** button.
 
-1. Se tiver um AnyPad antigo aberto, fecha ele em **Sistema → Encerrar AnyPad**. Quem vem da 1.0.2
-   precisa reiniciar o PS5 uma vez.
-2. Manda o arquivo `.elf` pelo seu carregador de ELF.
-3. Abre o painel no navegador do PS5 ou do celular, com o endereço do PS5 na sua rede e a porta **8095**.
-4. Vai em **Conectar → Novo controle**. No controle do PS4, tira o cabo, segura **SHARE + PS** até a
-   luz piscar e toca em **Buscar controle de PS4**.
+> **Known Issue — Overlay (`AnyPad-Overlay.elf`):**
+> * The on-screen controller overlay is **disabled by default** and injects directly into `SceShellUI` via `ptrace` (upstream tested on FW `13.60` only).
+> * **On PS5 FW `14.23` (`0x14230000`):** While the hook installs, **`SceShellUI` crashes and restarts ~7 seconds after enabling the overlay** (AnyPad detects the restart and automatically turns the overlay back off). Enabling it on unsupported firmwares also carries a risk of **kernel panic**.
+> * **Recommendation:** Leave the overlay **OFF** for maximum stability, and use the live controller visualizer in the Web Panel (`http://<PS5-IP>:8095/`) instead — it never touches `SceShellUI`.
 
-Depois disso é só jogar. O que você pareou e ajustou fica salvo.
+---
 
-## O que tem no painel
+## Building from Source
 
-**Controles:** mostra cada controle com nome, bateria e um desenho que acende quando você aperta os
-botões. Tem um modo teste, que deixa você mexer à vontade sem afetar o PS5 (pra sair, segura o botão PS
-por 2 segundos).
+* **Rumble + USB-Only + Reconnect Mod (`v3.0.2`):** Full C source code (`rumble_hook.c`, `rumble_bt_hook.c`), linker script (`rumble.ld`), and Python + Zig build script (`build.py`) are in [`rumble-mod/`](rumble-mod/README.md).
+  ```bash
+  python3 rumble-mod/build.py
+  ```
+* **Upstream AnyPad Core & Overlay:** Upstream sources and tests live in [`fonte/`](fonte/) (see `fonte/reproduzir.sh` and `fonte/overlay/build.sh`).
 
-**Precisão:** pra ajustar a mira. Tem perfis prontos e dá pra regular cada analógico separado.
+---
 
-**Overlay:** a parte em teste. Melhor não ligar.
+## Credits & License
 
-**Conectar:** procurar controle novo e mexer nos ajustes. Também é onde fica a ajuda pro DualSense.
-
-**Sistema:** idioma, tema, o log e o botão de encerrar. O relatório de diagnóstico já sai escondendo os
-endereços Bluetooth, então pode mandar pra alguém sem medo.
-
-| Precisão | Conectar |
-| --- | --- |
-| ![Aba Precisão](docs/fotos/ps5-2-precisao.jpg) | ![Aba Conectar](docs/fotos/ps5-3-conectar.jpg) |
-
-| Sistema | No celular |
-| --- | --- |
-| ![Aba Sistema](docs/fotos/ps5-4-sistema.jpg) | <img src="docs/fotos/celular-1-controles.jpg" width="260"> |
-
-O painel fala 29 idiomas. Quem traduziu foi uma IA, então se achar alguma coisa estranha, pode corrigir.
-
-![Painel em inglês, espanhol, japonês e árabe](docs/fotos/idiomas.jpg)
-
-## O que melhorou desde o anypad 0.5.5
-
-Funciona com mais controles, o atraso diminuiu, principalmente na hora de mirar, o painel ficou
-novo e mais leve, ganhou os idiomas e o modo teste. A convivência com o DualSense também melhorou, mas
-essa ainda não está do jeito que eu queria.
-
-## Pra quem quiser mexer no código
-
-O AnyPad roda dentro do PS5, conversa direto com o chip Bluetooth e cria um controle virtual que o
-console trata como um controle normal. O código novo está em `fonte/work/src/`, e ele é encaixado em
-cima do programa da versão 0.5.5.
-
-Pra compilar precisa de Linux x86-64, GCC 14 (`gcc-14` e `g++`), binutils, Python 3 e Node.js:
-
-```sh
-sh fonte/reproduzir.sh
-```
-
-Isso gera o ELF em `fonte/work/build/` e roda os testes num console simulado. O overlay fica em
-`fonte/overlay/` e já vai compilado; pra refazer, precisa do
-[ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk):
-
-```sh
-PS5_PAYLOAD_SDK=/caminho/do/sdk sh fonte/overlay/build.sh pasta-de-saida
-```
-
-O modelo 3D do controle está em `fonte/arte/`. O arquivo `Teste-local.html` é o painel pra abrir direto
-no navegador do computador (deixa as pastas `idiomas/` e `visual/` junto).
-
-## Créditos
-
-Quem criou o AnyPad PS5 foi o [sinfiltros](https://github.com/sinfiltros/AnyPad-PS5)
-([@elmonomalvad0](https://x.com/elmonomalvad0) no X). Essa é uma versão modificada em cima do trabalho
-dele, e segue a mesma licença, [GPL-3.0-or-later](LICENSE).
-
-O overlay usa o caminho do [ps5-dualsense-overlay](https://github.com/erickdavestech/ps5-dualsense-overlay),
-do erickdavestech, que vem do trabalho do porhe911 ([Common FPS](https://github.com/porhe911/Common-FPS-for-PS5))
-e do khalifa007 ([SimpleFPS](https://github.com/khalifa007/SimpleFPS)). O carregador e o SDK são do John
-Törnblom ([ps5-payload-dev](https://github.com/ps5-payload-dev)). Tudo GPL-3.0-or-later.
-
-A fonte do painel é a [Inter](https://github.com/rsms/inter), com licença SIL OFL 1.1
-([visual/OFL.txt](visual/OFL.txt)), e os ícones são da [Lucide](https://lucide.dev), licença ISC.
-E o desenho do controle é nosso, feito no Blender.
+* Upstream `AnyPad-PS5` (`v3` / `v3.0.1`): [`brunocdasilva79-dev/AnyPad-PS5`](https://github.com/brunocdasilva79-dev/AnyPad-PS5)
+* Original AnyPad PS5 project: `elmonomalvad0` / `sinfiltros`
+* `scePadVirtualDeviceGetRemoteSetting` rumble reference: `AnyPad-PS4` / `octet`
+* Overlay base: `ps5-dualsense-overlay` (`erickdavestech`), `SimpleFPS` (`khalifa007`), `Common FPS for PS5` (`porhe911`)
+* Licensed under **GPL-3.0** — see [`LICENSE`](LICENSE).
